@@ -1,214 +1,119 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { Go } from '../nav';
+import { projects, socials, EMAIL } from '../data/content';
+import { Drag, FolderIcon, TrashIcon, useMouse, Win } from '../components/Desk';
+import { FineMeme, NameTag, WorksSticker } from '../components/Memes';
+import { Scene } from '../components/Scenes';
+import Gif from '../components/Gif';
+import DoomSong from '../components/DoomSong';
+import Contact from '../components/Contact';
 
-export default function HomeView({ setActiveTab }) {
-  const [iconsInView, setIconsInView] = useState(false);
-  const iconsRef = useRef(null);
+const DOOM = "yes i'm MCU fan";
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && window.innerWidth < 768) {
-          setIconsInView(true);
-        } else {
-          setIconsInView(false);
-        }
-      },
-      { threshold: 0.3 }
-    );
+const WINDOWS = [
+  { id: 'me.png', x: '4%', y: '54px', w: '196px', body: <div className="me"><img src="/assets/profile.png" alt="Magi Abhishekar" draggable={false} /></div> },
+  { id: 'gitlayer.fig', x: 'calc(97.5% - 290px)', y: '54px', w: '290px', cls: 'wide-only', body: <Scene id="gitlayer" /> },
+  { id: DOOM, x: 'calc(50% - 105px)', y: '56px', w: '210px' },
+  { id: 'this-is-prod.png', x: '36.5%', y: '486px', w: '330px', cls: 'big', body: <FineMeme /> },
+];
 
-    if (iconsRef.current) {
-      observer.observe(iconsRef.current);
-    }
+const FOLDERS = [
+  { to: 'about', x: '25%', y: '330px' },
+  { to: 'work', x: '69%', y: '330px' },
+  { to: 'blog', x: '27%', y: '560px' },
+  { to: 'tech', x: '69.5%', y: '590px' },
+];
 
-    return () => {
-      if (iconsRef.current) observer.unobserve(iconsRef.current);
-    };
-  }, []);
+export default function HomeView() {
+  const desk = useRef(null);
+  const mouse = useMouse();
+  const [closed, setClosed] = useState([]);
+  const [song, setSong] = useState(false);
+  const close = (id) => {
+    if (id === DOOM) setSong(false);
+    setClosed((c) => [...c, id]);
+  };
 
   return (
-    /*
-     * Frame is 1440px wide. We use a max-w-[1440px] container.
-     * Key positions (px from left of 1440px frame):
-     *   Text "Hi my name is": x=396 (27.5%)
-     *   Photo:                x=655 (45.5%), w=435
-     *   Bio text:             x=287 (19.9%), w=868 (centered at 720)
-     *   "Connect with me":    x=470 (32.6%)
-     *   Instagram:            x=762, LinkedIn: x=814, GitHub: x=870
-     *   "Check my work...":   x=966 (67.1%)
-     *   WORK EXPERIENCE:      x=164 (11.4%) — left padding edge
-     *   T-Works image(rect):  x=72  (5%),  w=306, h=173
-     *   T-Works text:         x=331 (23%)
-     *   Timeline line:        x=209 (14.5%)
-     *   Dots:                 x=202-204 (14%)
-     *   SDE roles:            x=246 (17.1%)
-     *   Dream logo:           x=164 (11.4%), w=123, h=171
-     *   Software Dev title:   x=338 (23.5%)
-     */
-    <main className="w-full max-w-[1440px] mx-auto font-['Inter'] pb-32 md:pb-48 relative overflow-x-hidden">
-
-      {/* ── HERO SECTION ─────────────────────────────────────────────────────── */}
-      <section
-        className="relative pt-[100px] sm:pt-[150px] md:pt-[200px] pb-[80px] md:pb-[120px] px-6 md:px-0"
-      >
-        <div
-          className="flex flex-col-reverse md:flex-row items-center justify-center md:justify-start gap-12 md:gap-[150px] lg:gap-[255px] md:pl-[200px] lg:pl-[396px]"
-        >
-          {/* Text block */}
-          <div className="flex-shrink-0 text-center md:text-left">
-            <p className="text-[24px] sm:text-[32px] leading-[1.2] font-normal text-white mb-4">
-              Hi my name is
-            </p>
-            <h1 className="text-[32px] sm:text-[40px] leading-[1.2] font-normal text-white tracking-wide">
-              MAGI<br />ABHISHEKAR
-            </h1>
-          </div>
-
-          {/* Photo */}
-          <div
-            className="rounded-full overflow-hidden flex-shrink-0 shadow-2xl w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[435px] md:h-[426px]"
-          >
-            <img
-              src="/assets/profile.png"
-              alt="Magi Abhishekar"
-              className="w-full h-full object-cover select-none"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── BIO TEXT ─────────────────────────────────────────────────────────── */}
-      <section
-        className="pb-[120px] md:pb-[240px] px-6 sm:px-12 md:px-[150px] lg:px-[287px]"
-      >
-        <p className="text-[24px] sm:text-[32px] leading-[1.4] font-normal text-white/95 text-center md:text-left">
-          I am a solo developer build products and design systems i love open source projects and i like to build productivity apps.
-        </p>
-      </section>
-
-      {/* ── CONNECT SECTION ─────────────────────────────────────────────────── */}
-      <section className="pb-[150px] md:pb-[360px] px-6 md:px-0">
-        <div
-          className="flex flex-col md:flex-row items-center mb-[100px] md:mb-[200px] group cursor-default md:pl-[200px] lg:pl-[470px]"
-          ref={iconsRef}
-        >
-          <span className="text-[28px] sm:text-[32px] leading-[1.2] font-normal text-white whitespace-nowrap mb-8 md:mb-0 md:mr-[13px]">
-            Connect with me
-          </span>
-
-          {/* Social icons cluster with negative overlap and scattered rotations */}
-          {/* Shift container left by 40px on mobile to compensate for the rightward spread */}
-          <div className={`flex items-center transform scale-75 sm:scale-100 transition-transform duration-500 ${iconsInView ? '-translate-x-[40px] sm:translate-x-0' : 'translate-x-0'}`}>
-            {/* Instagram: rotated left */}
-            <div className={`transition-all duration-500 ease-out z-10 relative flex-shrink-0 ${iconsInView ? 'rotate-0 translate-y-0' : '-rotate-6 translate-y-1 group-hover:rotate-0 group-hover:translate-y-0'}`}>
-              <a
-                href="https://www.instagram.com/theabhishekar/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform block"
-              >
-                <img
-                  src="/assets/instagram.png"
-                  alt="Instagram"
-                  style={{ width: 80, height: 80, borderRadius: 20 }}
-                  className="select-none shadow-xl object-cover"
-                />
-              </a>
-            </div>
-
-            {/* LinkedIn: overlaps instagram, rotated right */}
-            <div 
-              className={`transition-all duration-500 ease-out z-20 relative flex-shrink-0 ${iconsInView ? 'rotate-0 translate-y-0 translate-x-[40px]' : 'rotate-6 -translate-y-1 group-hover:rotate-0 group-hover:translate-y-0 group-hover:translate-x-[40px]'}`}
-              style={{ marginLeft: -28 }}
-            >
-              <a
-                href="https://www.linkedin.com/in/theabhishekar-m/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform bg-white rounded-[20px] flex items-center justify-center shadow-xl block"
-                style={{ width: 80, height: 80, padding: 6 }}
-              >
-                <img
-                  src="/assets/linkedin.png"
-                  alt="LinkedIn"
-                  className="w-full h-full object-contain select-none"
-                />
-              </a>
-            </div>
-
-            {/* GitHub: overlaps linkedin, rotated left */}
-            <div 
-              className={`transition-all duration-500 ease-out z-30 relative flex-shrink-0 ${iconsInView ? 'rotate-0 translate-y-0 translate-x-[80px]' : '-rotate-6 translate-y-1 group-hover:rotate-0 group-hover:translate-y-0 group-hover:translate-x-[80px]'}`}
-              style={{ marginLeft: -28 }}
-            >
-              <a
-                href="https://github.com/theabhishekarmagi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:scale-110 transition-transform block"
-              >
-                <img
-                  src="/assets/github.png"
-                  alt="GitHub"
-                  style={{ width: 80, height: 80, borderRadius: '50%' }}
-                  className="select-none shadow-xl object-cover"
-                />
-              </a>
-            </div>
-
-            {/* Mail (Gmail): overlaps github, rotated right */}
-            <div 
-              className={`transition-all duration-500 ease-out z-40 relative flex-shrink-0 ${iconsInView ? 'rotate-0 translate-y-0 translate-x-[120px]' : 'rotate-6 -translate-y-1 group-hover:rotate-0 group-hover:translate-y-0 group-hover:translate-x-[120px]'}`}
-              style={{ marginLeft: -28 }}
-            >
-              <a
-                href="mailto:theabhishekar@gmail.com"
-                className="hover:scale-110 transition-transform bg-white rounded-[20px] flex items-center justify-center shadow-xl block"
-                style={{ width: 80, height: 80, padding: 8 }}
-              >
-                <img
-                  src="/assets/gmail.png"
-                  alt="Gmail"
-                  className="w-full h-full object-contain select-none"
-                />
-              </a>
-            </div>
+    <>
+      <section className="hero" ref={desk}>
+        <div className="intro">
+          <h1>magi abhishekar</h1>
+          <p>a solo developer who builds products, design systems and productivity apps</p>
+          <div className="btns">
+            <Go to="work" className="btn blue">see my work</Go>
+            <a className="btn" href={`mailto:${EMAIL}?subject=Just%20saying%20hi!`}>say hi</a>
           </div>
         </div>
 
-        {/* "Check my work history →" */}
-        <div className="flex justify-center md:justify-end md:pr-[100px] lg:pr-[168px]">
-          <button
-            onClick={() => {
-              if (setActiveTab) {
-                setActiveTab('work');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }
-            }}
-            className="text-[24px] sm:text-[32px] leading-[1.2] font-normal text-white/90 hover:text-white text-center md:text-right hover:underline transition-all cursor-pointer"
-          >
-            Check my work history →
-          </button>
+        <div className="desk">
+          <AnimatePresence>
+            {WINDOWS.filter((w) => !closed.includes(w.id)).map((w, i) => (
+              <Drag key={w.id} bounds={desk} x={w.x} y={w.y} w={w.w} className={w.id === DOOM ? `doom ${song ? 'playing' : ''}` : w.cls} delay={i * 0.05}>
+                <Win title={w.id} tint={w.tint} onClose={mouse ? () => close(w.id) : undefined}>
+                  {w.id === DOOM ? <DoomSong playing={song} onToggle={() => setSong((v) => !v)} onStop={() => setSong(false)} /> : w.body}
+                </Win>
+              </Drag>
+            ))}
+          </AnimatePresence>
+          {FOLDERS.map((f, i) => (
+            <Drag key={f.to} bounds={desk} x={f.x} y={f.y} w="76px" className="folder" delay={0.2 + i * 0.05}>
+              <Go to={f.to}><FolderIcon />{f.to}</Go>
+            </Drag>
+          ))}
+          <Drag bounds={desk} x="21.5%" y="72px" w="128px" r={-7} className="wide-only" delay={0.3}><NameTag /></Drag>
+          <Drag bounds={desk} x="62%" y="84px" w="124px" r={10} className="wide-only" delay={0.35}><WorksSticker /></Drag>
+          <Drag bounds={desk} x="18.5%" y="216px" w="auto" r={-5} className="kao wide-only" delay={0.4}>(╯°□°)╯︵ ┻━┻</Drag>
+          <Drag bounds={desk} x="7%" y="500px" w="210px" className="gif" delay={0.4}><Gif name="technology" /></Drag>
+          <Drag bounds={desk} x="80%" y="470px" w="190px" className="gif" delay={0.45}><Gif name="typing" /></Drag>
+          <Drag bounds={desk} x="7%" y="360px" w="62px" className="folder wide-only" delay={0.45}>
+            <button onClick={() => setClosed([])} aria-label={closed.length ? `Restore ${closed.length} closed windows` : 'Trash is empty'}>
+              <TrashIcon full={closed.length > 0} />
+              {closed.length ? 'put back' : 'trash'}
+            </button>
+          </Drag>
         </div>
-      </section>
 
-      {/* ── FOOTER CONTACT SECTION ───────────────────────────────────────────── */}
-      <section className="pb-[120px] max-w-[860px] mx-auto px-6">
-        <div className="border-t border-dashed border-white/40 pt-16 space-y-8">
-          <p className="text-[24px] sm:text-[32px] leading-[39px] font-normal text-white/95">
-            Need dev/design help for your company?{' '}
-            <a href="mailto:theabhishekar@gmail.com?subject=Dev/Design%20Help%20Inquiry" className="font-normal text-white underline underline-offset-4 hover:text-white/80 transition-colors inline">
-              Click here.
+        <nav className="dock" aria-label="Projects and profiles">
+          {projects.map((p) => (
+            <Go key={p.id} to="work" hash={p.id} aria-label={p.name} data-tip={p.name}><img src={p.icon} alt="" draggable={false} /></Go>
+          ))}
+          <hr />
+          {socials.map((s) => (
+            <a key={s.name} href={s.href} aria-label={s.name} data-tip={s.name} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+              <img src={s.icon} alt="" className="plate" style={{ '--pad': s.pad }} draggable={false} />
             </a>
-          </p>
-          <p className="text-[24px] sm:text-[32px] leading-[39px] font-normal text-white/95">
-            Want to say hi?{' '}
-            <a href="mailto:theabhishekar@gmail.com?subject=Just%20saying%20hi!" className="font-normal text-white underline underline-offset-4 hover:text-white/80 transition-colors inline">
-              Click here.
-            </a>
-          </p>
-        </div>
+          ))}
+        </nav>
       </section>
 
-    </main>
+      <section className="wrap rows">
+        {projects.filter((p) => !p.private).map((p) => (
+          <article key={p.id} className="row">
+            <Win title={p.file}><Scene id={p.id} /></Win>
+            <div>
+              <img src={p.icon} alt="" className="appicon" />
+              <h2>{p.name}</h2>
+              <p>{p.tagline}</p>
+              <Go to="work" hash={p.id} className="link">read more</Go>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="wrap note-sec">
+        <img src="/assets/meme_cat.png" alt="" className="m-cat" draggable={false} />
+        <img src="/assets/meme_moai.png" alt="" className="m-moai" draggable={false} />
+        <Win title="notes" tint="yellow" className="note">
+          <p>i'm a solo developer. i build products and design systems.</p>
+          <p>i love open source projects, and i like to build productivity apps.</p>
+          <div className="sign"><img src="/assets/profile.png" alt="" /><span>Magi Abhishekar<br /><small>Hyderabad</small></span><em>magi</em></div>
+        </Win>
+        <Go to="about" className="btn">check my work history</Go>
+      </section>
+
+      <Contact />
+    </>
   );
 }
