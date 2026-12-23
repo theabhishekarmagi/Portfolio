@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BatteryMedium, Wifi } from 'lucide-react';
 import { Go } from '../nav';
-import { EMAIL } from '../data/content';
+import { LINKEDIN } from '../data/content';
 
 const LINKS = ['about', 'work', 'blog', 'tech'];
 const clock = () =>
@@ -30,7 +30,7 @@ export default function MenuBar({ page }) {
         <Wifi size={15} aria-hidden="true" />
         <BatteryMedium size={19} aria-hidden="true" />
         <span className="clock" title="My local time in Hyderabad">HYD {time}</span>
-        <a className="hi" href={`mailto:${EMAIL}?subject=Just%20saying%20hi!`}>say hi</a>
+        <a className="hi" href={LINKEDIN} target="_blank" rel="noopener noreferrer">say hi</a>
       </div>
     </header>
   );

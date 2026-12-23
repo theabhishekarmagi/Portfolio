@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Go } from '../nav';
-import { projects, socials, EMAIL } from '../data/content';
+import { projects, socials, LINKEDIN } from '../data/content';
 import { Drag, FolderIcon, TrashIcon, useMouse, Win } from '../components/Desk';
 import { FineMeme, NameTag, WorksSticker } from '../components/Memes';
 import { Scene } from '../components/Scenes';
@@ -52,7 +52,7 @@ export default function HomeView() {
           <p>a solo developer who builds products, design systems and productivity apps</p>
           <div className="btns">
             <Go to="work" className="btn blue">see my work</Go>
-            <a className="btn" href={`mailto:${EMAIL}?subject=Just%20saying%20hi!`}>say hi</a>
+            <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">say hi</a>
           </div>
         </div>
 

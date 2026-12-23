@@ -1,5 +1,5 @@
 import React from 'react';
-import { EMAIL, socials } from '../data/content';
+import { EMAIL, LINKEDIN, socials } from '../data/content';
 import { Win } from './Desk';
 
 export default function Contact() {
@@ -16,7 +16,7 @@ export default function Contact() {
           <Win title="hi.eml">
             <h3>Want to say hi?</h3>
             <p>Open source, Figma plugins, or just a good meme.</p>
-            <a className="btn" href={`mailto:${EMAIL}?subject=Just%20saying%20hi!`}>say hi</a>
+            <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">say hi</a>
           </Win>
         </div>
         <Socials />

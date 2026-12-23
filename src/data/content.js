@@ -1,9 +1,10 @@
 export const EMAIL = 'theabhishekar@gmail.com';
+export const LINKEDIN = 'https://www.linkedin.com/in/theabhishekar-m/';
 
 // pad: white space around each mark, as a share of the tile, so all five look the same size.
 export const socials = [
   { name: 'Instagram', icon: '/assets/instagram.png', href: 'https://www.instagram.com/theabhishekar/', pad: 0.2 },
-  { name: 'LinkedIn', icon: '/assets/linkedin.png', href: 'https://www.linkedin.com/in/theabhishekar-m/', pad: 0.17 },
+  { name: 'LinkedIn', icon: '/assets/linkedin.png', href: LINKEDIN, pad: 0.17 },
   { name: 'GitHub', icon: '/assets/github.png', href: 'https://github.com/theabhishekarmagi', pad: 0.19 },
   { name: 'Figma', icon: '/assets/figma.svg', href: 'https://www.figma.com/@theabhishekar', pad: 0.17 },
   { name: 'Email', icon: '/assets/gmail.png', href: `mailto:${EMAIL}`, pad: 0.17 },
