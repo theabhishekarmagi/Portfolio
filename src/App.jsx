@@ -1,71 +1,55 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
+import React, { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { NavContext } from './nav';
+import MenuBar from './components/MenuBar';
+import Footer from './components/Footer';
 import HomeView from './views/HomeView';
 import AboutView from './views/AboutView';
 import WorkView from './views/WorkView';
 import BlogView from './views/BlogView';
 import TechView from './views/TechView';
 
+const VIEWS = { home: HomeView, about: AboutView, work: WorkView, blog: BlogView, tech: TechView };
+
+const readLocation = () => {
+  const page = window.location.pathname.replace(/^\/|\/$/g, '').toLowerCase();
+  return { page: VIEWS[page] ? page : 'home', hash: window.location.hash.slice(1) };
+};
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState(() => {
-    // Read the initial path from the URL
-    const path = window.location.pathname.substring(1).toLowerCase();
-    const validTabs = ['home', 'about', 'work', 'blog', 'tech'];
-    return validTabs.includes(path) ? path : 'home';
-  });
+  const [route, setRoute] = useState(readLocation);
 
-  // Update the URL whenever the tab changes
-  useEffect(() => {
-    const newUrl = activeTab === 'home' ? '/' : `/${activeTab}`;
-    if (window.location.pathname !== newUrl) {
-      window.history.pushState(null, '', newUrl);
+  const go = useCallback((page, hash = '') => {
+    const url = (page === 'home' ? '/' : `/${page}`) + (hash ? `#${hash}` : '');
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState(null, '', url);
     }
-  }, [activeTab]);
-
-  // Handle browser back/forward buttons
-  useEffect(() => {
-    const handlePopState = () => {
-      const path = window.location.pathname.substring(1).toLowerCase();
-      const validTabs = ['home', 'about', 'work', 'blog', 'tech'];
-      setActiveTab(validTabs.includes(path) ? path : 'home');
-    };
-    
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    setRoute({ page, hash, moved: true });
   }, []);
 
-  const renderView = () => {
-    switch (activeTab) {
-      case 'home':
-        return <HomeView setActiveTab={setActiveTab} />;
-      case 'about':
-        return <AboutView />;
-      case 'work':
-        return <WorkView setActiveTab={setActiveTab} />;
-      case 'blog':
-        return <BlogView />;
-      case 'tech':
-        return <TechView setActiveTab={setActiveTab} />;
-      default:
-        return <HomeView setActiveTab={setActiveTab} />;
-    }
-  };
+  useEffect(() => {
+    const onPop = () => setRoute(readLocation());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    const target = route.hash && document.getElementById(route.hash);
+    if (target) target.scrollIntoView();
+    else if (route.moved) window.scrollTo(0, 0);
+  }, [route]);
+
+  const View = VIEWS[route.page];
 
   return (
-    <div className="min-h-screen bg-[#0B56E3] text-white flex flex-col selection:bg-white/30 selection:text-white pb-24 relative overflow-x-hidden">
-      {/* Noise Texture Layers matching Figma */}
-      <div className="figma-noise-layer" aria-hidden="true" />
-      <div className="figma-noise-layer-subtle" aria-hidden="true" />
-
-      {/* Top Navigation */}
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
-
-      {/* Main Content Area */}
-      <main className="flex-grow transition-opacity duration-300 relative z-10">
-        {renderView()}
-      </main>
-
-
-    </div>
+    <MotionConfig reducedMotion="user">
+      <NavContext.Provider value={go}>
+        <MenuBar page={route.page} />
+        <main key={route.page} className="page">
+          <View />
+        </main>
+        <Footer />
+      </NavContext.Provider>
+    </MotionConfig>
   );
 }
