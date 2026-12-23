@@ -78,7 +78,7 @@ export default function HomeView() {
           <Drag bounds={desk} x="18.5%" y="216px" w="auto" r={-5} className="kao wide-only" delay={0.4}>(╯°□°)╯︵ ┻━┻</Drag>
           <Drag bounds={desk} x="7%" y="500px" w="210px" className="gif" delay={0.4}><Gif name="technology" /></Drag>
           <Drag bounds={desk} x="80%" y="470px" w="190px" className="gif" delay={0.45}><Gif name="typing" /></Drag>
-          <Drag bounds={desk} x="61.2%" y="506px" w="104px" className="cup" delay={0.5}><Cup /></Drag>
+          <Drag bounds={desk} x="62%" y="528px" w="84px" className="cup" delay={0.5}><Cup /></Drag>
           <Drag bounds={desk} x="7%" y="360px" w="62px" className="folder wide-only" delay={0.45}>
             <button onClick={() => setClosed([])} aria-label={closed.length ? `Restore ${closed.length} closed windows` : 'Trash is empty'}>
               <TrashIcon full={closed.length > 0} />
