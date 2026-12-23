@@ -275,3 +275,7 @@ html:has(.popup[open]) { overflow: hidden; }
 .cup button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .cup img { display: block; width: 100%; height: auto; transform-origin: 50% 96%; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .22)) drop-shadow(0 9px 12px rgb(0 0 0 / .2)); }
 @media (max-width: 1023px) { .item.cup { grid-column: span 4; order: 2; width: 84px; justify-self: center; } }
+/* The same cup, leaning on the right edge of the Chaiomi job window */
+.jobs > .current { position: relative; }
+.job-cup { position: absolute; z-index: 1; width: 92px; right: clamp(-46px, calc((1120px - 100vw) / 2 + 16px), -4px); bottom: -26px; transform: rotate(-9deg); }
+@media (max-width: 1023px) { .job-cup { width: 66px; right: -8px; bottom: -20px; } }

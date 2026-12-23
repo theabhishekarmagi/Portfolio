@@ -1,6 +1,7 @@
 import React from 'react';
 import { Go } from '../nav';
 import { education, experience } from '../data/content';
+import Cup from '../components/Cup';
 import Gif from '../components/Gif';
 import { Win } from '../components/Desk';
 import { Socials } from '../components/Contact';
@@ -27,26 +28,35 @@ export default function AboutView() {
       <section className="wrap">
         <h2 className="h">work experience</h2>
         <div className="jobs">
-          {experience.map((job) => (
-            <Win key={job.company} title={`${job.company.toLowerCase().replace(/\s/g, '-')}.txt`} tint={job.tint} className={job.current ? 'current' : ''}>
-              <div className="co">
-                <img src={job.icon} alt="" />
-                <div>
-                  <h3>{job.href ? <a href={job.href} target="_blank" rel="noopener noreferrer">{job.company}</a> : job.company}</h3>
-                  <p>{job.meta}</p>
+          {experience.map((job) => {
+            const win = (
+              <Win key={job.company} title={`${job.company.toLowerCase().replace(/\s/g, '-')}.txt`} tint={job.tint}>
+                <div className="co">
+                  <img src={job.icon} alt="" />
+                  <div>
+                    <h3>{job.href ? <a href={job.href} target="_blank" rel="noopener noreferrer">{job.company}</a> : job.company}</h3>
+                    <p>{job.meta}</p>
+                  </div>
+                  {job.current && <span className="now">current</span>}
                 </div>
-                {job.current && <span className="now">current</span>}
+                {job.about && <p className="co-about">{job.about}</p>}
+                {job.roles.map((r) => (
+                  <div key={r.title} className="role">
+                    <h4>{r.title}</h4>
+                    <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  </div>
+                ))}
+                {job.current && <div className="job-clip"><Gif name="coffee" /></div>}
+              </Win>
+            );
+            if (!job.current) return win;
+            return (
+              <div key={job.company} className="current">
+                {win}
+                <div className="cup job-cup"><Cup /></div>
               </div>
-              {job.about && <p className="co-about">{job.about}</p>}
-              {job.roles.map((r) => (
-                <div key={r.title} className="role">
-                  <h4>{r.title}</h4>
-                  <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                </div>
-              ))}
-              {job.current && <div className="job-clip"><Gif name="coffee" /></div>}
-            </Win>
-          ))}
+            );
+          })}
           <Win title="this-is-prod.png" className="tilt"><FineMeme /></Win>
         </div>
       </section>
