@@ -7,13 +7,15 @@ import { FineMeme, NameTag, WorksSticker } from '../components/Memes';
 import { Scene } from '../components/Scenes';
 import Gif from '../components/Gif';
 import DoomSong from '../components/DoomSong';
+import { ProjectPopup } from '../components/Project';
 import Contact from '../components/Contact';
 
+const GITLAYER = projects.find((p) => p.id === 'gitlayer');
 const DOOM = "yes i'm MCU fan";
 
 const WINDOWS = [
   { id: 'me.png', x: '4%', y: '54px', w: '196px', body: <div className="me"><img src="/assets/profile.png" alt="Magi Abhishekar" draggable={false} /></div> },
-  { id: 'gitlayer.fig', x: 'calc(97.5% - 290px)', y: '54px', w: '290px', cls: 'wide-only', body: <Scene id="gitlayer" /> },
+  { id: GITLAYER.file, x: 'calc(97.5% - 290px)', y: '54px', w: '290px', cls: 'wide-only' },
   { id: DOOM, x: 'calc(50% - 105px)', y: '56px', w: '210px' },
   { id: 'this-is-prod.png', x: '36.5%', y: '486px', w: '330px', cls: 'big', body: <FineMeme /> },
 ];
@@ -30,6 +32,12 @@ export default function HomeView() {
   const mouse = useMouse();
   const [closed, setClosed] = useState([]);
   const [song, setSong] = useState(false);
+  const [popup, setPopup] = useState(false);
+  const gitlayer = (
+    <button type="button" className="opens" onClick={() => setPopup(true)} aria-haspopup="dialog" aria-label="Open GitLayer details">
+      <Scene id="gitlayer" />
+    </button>
+  );
   const close = (id) => {
     if (id === DOOM) setSong(false);
     setClosed((c) => [...c, id]);
@@ -52,7 +60,9 @@ export default function HomeView() {
             {WINDOWS.filter((w) => !closed.includes(w.id)).map((w, i) => (
               <Drag key={w.id} bounds={desk} x={w.x} y={w.y} w={w.w} className={w.id === DOOM ? `doom ${song ? 'playing' : ''}` : w.cls} delay={i * 0.05}>
                 <Win title={w.id} tint={w.tint} onClose={mouse ? () => close(w.id) : undefined}>
-                  {w.id === DOOM ? <DoomSong playing={song} onToggle={() => setSong((v) => !v)} onStop={() => setSong(false)} /> : w.body}
+                  {w.id === DOOM && <DoomSong playing={song} onToggle={() => setSong((v) => !v)} onStop={() => setSong(false)} />}
+                  {w.id === GITLAYER.file && gitlayer}
+                  {w.body}
                 </Win>
               </Drag>
             ))}
@@ -91,7 +101,7 @@ export default function HomeView() {
       <section className="wrap rows">
         {projects.filter((p) => !p.private).map((p) => (
           <article key={p.id} className="row">
-            <Win title={p.file}><Scene id={p.id} /></Win>
+            <Win title={p.file}>{p === GITLAYER ? gitlayer : <Scene id={p.id} />}</Win>
             <div>
               <img src={p.icon} alt="" className="appicon" />
               <h2>{p.name}</h2>
@@ -114,6 +124,7 @@ export default function HomeView() {
       </section>
 
       <Contact />
+      {popup && <ProjectPopup project={GITLAYER} onClose={() => setPopup(false)} />}
     </>
   );
 }

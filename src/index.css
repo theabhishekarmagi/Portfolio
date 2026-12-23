@@ -257,3 +257,16 @@ img[src*="dreamstartrise"] { background: #232327; padding: 5px; border-radius: 1
 /* The Doom window's title is long for its small window, so it gets the full width of the bar. */
 .doom:not(.playing) .win .t { padding-right: 8px; }
 @media (max-width: 1023px) { .doom:not(.playing) .win .t { padding-right: 0; font-size: 11px; letter-spacing: -.02em; } .doom:not(.playing) .win .bar { gap: 5px; } }
+
+/* GitLayer pop-up on the home page */
+.opens { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.opens svg { transition: filter .2s; } .opens:hover svg { filter: brightness(1.18); }
+html:has(.popup[open]) { overflow: hidden; }
+.popup { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; animation: pop .28s cubic-bezier(.3, 1.4, .6, 1); }
+.popup::backdrop { background: rgb(20 20 24 / .45); animation: fade .2s; }
+.popup > .win > .body { max-height: calc(100dvh - 90px); overflow: auto; overscroll-behavior: contain; padding: 40px 44px; background: #f5f5f5; }
+.popup > .win > .bar { height: 34px; } .popup > .win > .bar .lights > * { width: 14px; height: 14px; } .popup > .win > .bar button.r::before { inset: -11px -4px -11px -11px; }
+.popup .project { gap: 52px; }
+@keyframes pop { from { opacity: 0; transform: scale(.9) translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 1023px) { .popup > .win > .body { padding: 24px 20px 28px; } .popup .project { gap: 28px; } }
