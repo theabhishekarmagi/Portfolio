@@ -274,4 +274,4 @@ html:has(.popup[open]) { overflow: hidden; }
 /* Chaiomi cup on the home page */
 .cup button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .cup img { display: block; width: 100%; height: auto; transform-origin: 50% 96%; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .22)) drop-shadow(0 9px 12px rgb(0 0 0 / .2)); }
-@media (max-width: 1023px) { .item.cup { grid-column: span 4; order: 2; width: 106px; justify-self: center; } }
+@media (max-width: 1023px) { .item.cup { grid-column: span 4; order: 2; width: 84px; justify-self: center; } }
