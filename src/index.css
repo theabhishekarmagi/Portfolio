@@ -256,7 +256,7 @@ img[src*="dreamstartrise"] { background: #232327; padding: 5px; border-radius: 1
 @media (max-width: 1023px) { .desk { grid-auto-flow: dense; } .desk .item.doom.playing { width: auto; grid-column: span 4; } }
 /* The Doom window's title is long for its small window, so it gets the full width of the bar. */
 .doom:not(.playing) .win .t { padding-right: 8px; }
-@media (max-width: 1023px) { .doom:not(.playing) .win .t { padding-right: 0; font-size: 11px; letter-spacing: -.02em; } .doom:not(.playing) .win .bar { gap: 5px; } }
+@media (max-width: 1339px) { .doom:not(.playing) .win .t { padding-right: 0; font-size: 11px; letter-spacing: -.02em; } .doom:not(.playing) .win .bar { gap: 5px; } }
 
 /* GitLayer pop-up on the home page */
 .opens { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -270,3 +270,8 @@ html:has(.popup[open]) { overflow: hidden; }
 @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(14px); } }
 @keyframes fade { from { opacity: 0; } }
 @media (max-width: 1023px) { .popup > .win > .body { padding: 24px 20px 28px; } .popup .project { gap: 28px; } }
+
+/* Chaiomi cup on the home page */
+.cup button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.cup img { display: block; width: 100%; height: auto; transform-origin: 50% 96%; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .22)) drop-shadow(0 9px 12px rgb(0 0 0 / .2)); }
+@media (max-width: 1023px) { .item.cup { grid-column: span 4; order: 2; width: 132px; justify-self: center; } }
